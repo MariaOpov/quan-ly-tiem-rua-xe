@@ -1,0 +1,14 @@
+# Biến môi trường và thông tin bí mật
+.env
+.env.*
+!.env.example
+
+# Node.js nếu dùng sau này
+node_modules/
+
+# VS Code
+.vscode/
+
+# File hệ điều hành
+.DS_Store
+Thumbs.db

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Quản lý tiệm rửa xe</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="app-header">
+        <div>
+            <p class="header-label">TIỆM RỬA XE</p>
+            <h1 id="welcome-text">Đang tải...</h1>
+        </div>
+
+        <button
+            id="logout-button"
+            class="secondary-button"
+            type="button"
+        >
+            Đăng xuất
+        </button>
+    </header>
+
+    <main class="app-container app-main">
+        <!-- Thống kê hôm nay -->
+        <section class="dashboard-summary">
+            <article class="metric-card">
+                <p class="metric-label">DOANH THU HÔM NAY</p>
+
+                <strong
+                    id="today-revenue"
+                    class="metric-value"
+                >
+                    0 ₫
+                </strong>
+            </article>
+
+            <article class="metric-card">
+                <p class="metric-label">SỐ ĐƠN HÔM NAY</p>
+
+                <strong
+                    id="today-order-count"
+                    class="metric-value"
+                >
+                    0
+                </strong>
+            </article>
+
+            <article class="metric-card realtime-card">
+                <p class="metric-label">TRẠNG THÁI</p>
+
+                <div
+                    id="realtime-status"
+                    class="realtime-badge waiting"
+                >
+                    <span class="realtime-dot"></span>
+                    Đang kết nối Realtime
+                </div>
+            </article>
+        </section>
+
+        <div class="order-layout">
+            <!-- Form tạo đơn -->
+            <section class="content-card order-card">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">ĐƠN HÀNG</p>
+                        <h2>Tạo đơn mới</h2>
+                    </div>
+                </div>
+
+                <form id="order-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="bien-so">
+                                Biển số xe
+                                <span class="optional-text">
+                                    Không bắt buộc
+                                </span>
+                            </label>
+
+                            <input
+                                id="bien-so"
+                                name="bien-so"
+                                type="text"
+                                maxlength="20"
+                                autocomplete="off"
+                                placeholder="Ví dụ: 59A1-123.45"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loai-xe">
+                                Loại xe
+                                <span class="optional-text">
+                                    Không bắt buộc
+                                </span>
+                            </label>
+
+                            <select id="loai-xe" name="loai-xe">
+                                <option value="">
+                                    Không chọn loại xe
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="selection-section">
+                        <div class="selection-heading">
+                            <div>
+                                <h3>Chọn dịch vụ</h3>
+                                <p>Có thể chọn nhiều dịch vụ.</p>
+                            </div>
+                        </div>
+
+                        <div
+                            id="service-selection"
+                            class="selection-grid"
+                        >
+                            <p>Đang tải dịch vụ...</p>
+                        </div>
+                    </div>
+
+                    <div class="selection-section">
+                        <div class="selection-heading">
+                            <div>
+                                <h3>Nhớt và sản phẩm</h3>
+
+                                <p>
+                                    Sản phẩm được chọn sẽ tự động trừ kho.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div
+                            id="product-selection"
+                            class="product-list"
+                        >
+                            <p>Đang tải sản phẩm...</p>
+                        </div>
+
+                        <p
+                            id="oil-warning"
+                            class="inline-warning"
+                            hidden
+                        >
+                            Đã chọn thay nhớt nhưng chưa chọn loại nhớt.
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ghi-chu">
+                            Ghi chú
+                            <span class="optional-text">
+                                Không bắt buộc
+                            </span>
+                        </label>
+
+                        <textarea
+                            id="ghi-chu"
+                            name="ghi-chu"
+                            maxlength="500"
+                            rows="3"
+                            placeholder="Thông tin thêm về xe hoặc dịch vụ"
+                        ></textarea>
+                    </div>
+
+                    <p
+                        id="order-message"
+                        class="message order-message"
+                        role="alert"
+                    ></p>
+
+                    <div class="order-footer">
+                        <div>
+                            <p class="total-label">TỔNG TIỀN</p>
+
+                            <strong
+                                id="order-total"
+                                class="order-total"
+                            >
+                                0 ₫
+                            </strong>
+                        </div>
+
+                        <button
+                            id="confirm-order-button"
+                            class="primary-button"
+                            type="submit"
+                        >
+                            XÁC NHẬN HOÀN THÀNH
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Danh sách đơn hôm nay -->
+            <section class="content-card recent-card">
+                <div class="section-heading recent-heading">
+                    <div>
+                        <p class="section-label">HÔM NAY</p>
+                        <h2>Đơn gần đây</h2>
+                    </div>
+
+                    <button
+                        id="refresh-orders-button"
+                        class="small-button"
+                        type="button"
+                    >
+                        Làm mới
+                    </button>
+                </div>
+
+                <div id="recent-orders" class="orders-list">
+                    <p>Đang tải đơn hàng...</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

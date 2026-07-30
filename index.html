@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Đăng nhập | Tiệm rửa xe</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="login-page">
+    <main class="login-container">
+        <section class="login-card">
+            <div class="logo"></div>
+
+            <h1>Quản lý tiệm rửa xe</h1>
+
+            <p class="subtitle">
+                Đăng nhập để quản lý đơn hàng và doanh thu
+            </p>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+
+                    <input
+                        id="email"
+                        type="email"
+                        autocomplete="email"
+                        placeholder="Nhập email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mật khẩu</label>
+
+                    <input
+                        id="password"
+                        type="password"
+                        autocomplete="current-password"
+                        placeholder="Nhập mật khẩu"
+                        required
+                    >
+                </div>
+
+                <p
+                    id="login-message"
+                    class="message"
+                    role="alert"
+                ></p>
+
+                <button id="login-button" type="submit">
+                    ĐĂNG NHẬP
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>
