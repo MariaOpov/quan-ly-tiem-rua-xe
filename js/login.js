@@ -7,17 +7,35 @@ function hienThiThongBao(noiDung, loai = "") {
     loginMessage.className = `message ${loai}`.trim();
 }
 
+async function chuyenTrangTheoVaiTro(userId) {
+    const { data: hoSo, error } = await window.supabaseClient
+        .from("ho_so_nguoi_dung")
+        .select("vai_tro, dang_hoat_dong")
+        .eq("id", userId)
+        .single();
+
+    if (error || !hoSo?.dang_hoat_dong) {
+        throw new Error("TÃ i khoáº£n chÆ°a Ä‘Æ°á»£c cáº¥p quyá»n sá»­ dá»¥ng.");
+    }
+
+    if (!["chu", "tho"].includes(hoSo.vai_tro)) {
+        throw new Error("TÃ i khoáº£n chÆ°a cÃ³ vai trÃ² há»£p lá»‡.");
+    }
+
+    window.location.replace(hoSo.vai_tro === "chu" ? "admin.html" : "tho.html");
+}
+
 async function kiemTraPhienDangNhap() {
     const { data, error } =
         await window.supabaseClient.auth.getSession();
 
     if (error) {
-        console.error("Lỗi kiểm tra phiên đăng nhập:", error);
+        console.error("Lá»—i kiá»ƒm tra phiÃªn Ä‘Äƒng nháº­p:", error);
         return;
     }
 
     if (data.session) {
-        window.location.replace("app.html");
+        await chuyenTrangTheoVaiTro(data.session.user.id);
     }
 }
 
@@ -34,14 +52,14 @@ loginForm.addEventListener("submit", async function (event) {
 
     if (!email || !password) {
         hienThiThongBao(
-            "Vui lòng nhập đầy đủ email và mật khẩu.",
+            "Vui lÃ²ng nháº­p Ä‘áº§y Ä‘á»§ email vÃ  máº­t kháº©u.",
             "error"
         );
         return;
     }
 
     loginButton.disabled = true;
-    loginButton.textContent = "ĐANG ĐĂNG NHẬP...";
+    loginButton.textContent = "ÄANG ÄÄ‚NG NHáº¬P...";
     hienThiThongBao("");
 
     try {
@@ -56,25 +74,25 @@ loginForm.addEventListener("submit", async function (event) {
         }
 
         if (!data.session) {
-            throw new Error("Không nhận được phiên đăng nhập.");
+            throw new Error("KhÃ´ng nháº­n Ä‘Æ°á»£c phiÃªn Ä‘Äƒng nháº­p.");
         }
 
         hienThiThongBao(
-            "Đăng nhập thành công.",
+            "ÄÄƒng nháº­p thÃ nh cÃ´ng.",
             "success"
         );
 
-        window.location.replace("app.html");
+        await chuyenTrangTheoVaiTro(data.session.user.id);
     } catch (error) {
-        console.error("Lỗi đăng nhập:", error);
+        console.error("Lá»—i Ä‘Äƒng nháº­p:", error);
 
         hienThiThongBao(
-            "Email hoặc mật khẩu không chính xác.",
+            "Email hoáº·c máº­t kháº©u khÃ´ng chÃ­nh xÃ¡c.",
             "error"
         );
     } finally {
         loginButton.disabled = false;
-        loginButton.textContent = "ĐĂNG NHẬP";
+        loginButton.textContent = "ÄÄ‚NG NHáº¬P";
     }
 });
 

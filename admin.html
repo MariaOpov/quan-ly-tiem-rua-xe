@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý | Tiệm rửa xe</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div>
+            <p class="header-label">KHU VỰC QUẢN LÝ</p>
+            <h1 id="welcome-text">Đang tải...</h1>
+        </div>
+        <div class="header-actions">
+            <a class="secondary-button button-link" href="tho.html">Mở màn hình bán hàng</a>
+            <button id="logout-button" class="secondary-button" type="button">Đăng xuất</button>
+        </div>
+    </header>
+
+    <main class="app-container app-main">
+        <section class="dashboard-summary admin-summary">
+            <article class="metric-card"><p class="metric-label">TIỀN THU ĐƠN HÀNG</p><strong id="revenue" class="metric-value">0 ₫</strong></article>
+            <article class="metric-card"><p class="metric-label">THU KHÁC</p><strong id="other-income" class="metric-value income-text">0 ₫</strong></article>
+            <article class="metric-card"><p class="metric-label">TỔNG CHI</p><strong id="expenses" class="metric-value expense-text">0 ₫</strong></article>
+            <article class="metric-card"><p class="metric-label">CÒN LẠI DỰ KIẾN</p><strong id="net-total" class="metric-value">0 ₫</strong></article>
+        </section>
+
+        <section class="management-grid">
+            <article class="content-card">
+                <p class="section-label">GHI NHẬN CHI PHÍ</p>
+                <h2>Tiền chi trong ngày</h2>
+                <form id="expense-form" class="management-form">
+                    <label>Loại chi
+                        <select id="expense-type" required>
+                            <option value="nhap_nhot">Tiền nhập nhớt</option>
+                            <option value="luong">Tiền lương</option>
+                            <option value="mat_bang">Tiền mặt bằng</option>
+                            <option value="dien_nuoc">Tiền điện nước</option>
+                            <option value="khac">Tiền khác</option>
+                        </select>
+                    </label>
+                    <label>Số tiền<input id="expense-amount" type="number" min="0" step="1000" required></label>
+                    <label>Ghi chú<input id="expense-note" type="text" maxlength="300"></label>
+                    <button class="primary-button" type="submit">LƯU KHOẢN CHI</button>
+                </form>
+                <div id="expense-list" class="records-list"></div>
+            </article>
+
+            <article class="content-card">
+                <p class="section-label">KHOẢN THU</p>
+                <h2>Tiền thu khác</h2>
+                <form id="income-form" class="management-form">
+                    <label>Số tiền<input id="income-amount" type="number" min="0" step="1000" required></label>
+                    <label>Ghi chú<input id="income-note" type="text" maxlength="300" required></label>
+                    <button class="primary-button" type="submit">LƯU KHOẢN THU</button>
+                </form>
+                <div id="income-list" class="records-list"></div>
+            </article>
+        </section>
+
+        <section class="content-card admin-section">
+            <div class="section-heading"><div><p class="section-label">CHẤM CÔNG</p><h2>Ca làm việc của nhân viên hôm nay</h2></div></div>
+            <div class="table-wrap">
+                <table><thead><tr><th>Nhân viên</th><th>Giờ vào</th><th>Giờ ra</th><th>Trạng thái</th></tr></thead><tbody id="attendance-body"></tbody></table>
+            </div>
+        </section>
+
+        <section class="content-card admin-section">
+            <div class="section-heading"><div><p class="section-label">CHỐT NGÀY</p><h2>Lịch sử đóng cửa</h2></div></div>
+            <div id="closing-list" class="records-list"></div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
